@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>🎬 Filme de Aniversário</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 750px;
+    padding: 40px;
+    border: 2px solid red;
+    box-shadow: 0 0 30px red;
+    background: rgba(0,0,0,0.9);
+    animation: fadeIn 2s;
+}
+
+.title {
+    color: red;
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px red;
+}
+
+.text {
+    white-space: pre-line;
+    font-size: 20px;
+    min-height: 220px;
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 30px;
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: none;
+    font-size: 16px;
+}
+
+img {
+    max-width: 320px;
+    margin-top: 20px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 3s ease;
+}
+
+img.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Música -->
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3">
+</audio>
+
+<!-- Som de digitação -->
+
+<audio id="typeSound" src="https://www.soundjay.com/mechanical/typewriter-key-1.mp3"></audio>
+
+<div class="container">
+    <div class="title" id="title"></div>
+    <div class="text" id="text"></div>
+    <button id="btn" onclick="next()">Continuar</button>
+    <img id="foto" src="SUA-IMAGEM-AQUI.jpg">
+</div>
+
+<script>
+const cartas = [
+{
+title: "- SOUZA E CHAT APRESENTA -",
+text: "Hoje não é só mais um dia...\n\nHoje começa uma história que merece ser sentida.\nCada palavra aqui tem um peso.\nCada momento tem um significado.\nE tudo isso é sobre você.\n\nPrepare-se..."
+},
+{
+title: "💔 O PASSADO",
+text: "Você acreditou.\nAcreditou em algo que parecia real.\nConfiou, se entregou e viveu aquilo de verdade.\nMas a vida mudou tudo.\nA confiança foi quebrada.\nE isso deixou marcas profundas.\n\nMas você não ficou no chão.\nVocê levantou.\nE ficou mais forte do que antes."
+},
+{
+title: "❤️ O AMOR",
+text: "E então... tudo mudou.\n\nA Isabela apareceu.\nTrouxe luz onde existia escuridão.\nTrouxe paz onde existia dor.\n\nCom ela, você voltou a sorrir.\nVoltou a acreditar.\n\nE hoje você sabe...\nVocê ama ela."
+},
+{
+title: "😂 A REALIDADE",
+text: "Mas calma...\nNem tudo é perfeito.\n\nPorque você ainda é você.\n\nE isso inclui ser feio 🤣\n\nMas olha...\nVocê sobreviveu a tudo.\nEntão isso aqui é detalhe.\n\nFeio...\nMas guerreiro 😂"
+},
+{
+title: "👶 O FUTURO",
+text: "E quando parecia que a história já estava completa...\n\nA vida surpreendeu.\n\nAlgo maior chegou.\nAlgo que muda tudo.\n\nAgora não é só sobre você.\n\nA Isabela está grávida ❤️\n\nE esse é o começo do capítulo mais importante da sua vida."
+}
+];
+
+let index = 0;
+const titleEl = document.getElementById("title");
+const textEl = document.getElementById("text");
+const btn = document.getElementById("btn");
+const foto = document.getElementById("foto");
+const typeSound = document.getElementById("typeSound");
+
+function speak(text){
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "pt-BR";
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speechSynthesis.speak(speech);
+}
+
+function typeText(text, i = 0) {
+    if (i < text.length) {
+        textEl.innerHTML += text.charAt(i);
+        typeSound.currentTime = 0;
+        typeSound.play();
+        setTimeout(() => typeText(text, i + 1), 35);
+    } else {
+        btn.style.display = "inline-block";
+
+        speak(text);
+
+        if(index === cartas.length - 1){
+            setTimeout(() => {
+                foto.classList.add("show");
+            }, 1500);
+        }
+    }
+}
+
+function showCarta() {
+    textEl.innerHTML = "";
+    btn.style.display = "none";
+    titleEl.innerHTML = cartas[index].title;
+    typeText(cartas[index].text);
+}
+
+function next() {
+    index++;
+    if (index < cartas.length) {
+        showCarta();
+    }
+}
+
+showCarta();
+</script>
+
+</body>
+</html>
